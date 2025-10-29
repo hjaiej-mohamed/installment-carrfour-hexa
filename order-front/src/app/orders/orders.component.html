@@ -1,0 +1,64 @@
+<div class="container w-75 mt-5">
+  <h1 class="text-center my-5 text-primary">Payment methods</h1>
+  <h2 class="text-center my-5 text-primary">Total order amount: {{totalOrderAmount}}$</h2>
+<div class="row">
+  
+  <div class="col-sm-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Payment method 1</h5>
+        <p class="card-text">Three Installment.</p>
+        <button [disabled]="paymentSchedule" type="button" class="btn btn-primary" (click)="addOrder(paymentMethod.THREE_INSTALLMENTS)">Schedule {{totalOrderAmount}}$</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Payment method 2</h5>
+        <p class="card-text">Four Installment.</p>
+        <button [disabled]="paymentSchedule" type="button" class="btn btn-primary" (click)="addOrder(paymentMethod.FOUR_INSTALLMENTS)">Schedule {{totalOrderAmount}}$</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Payment method 3</h5>
+        <p class="card-text">Bank Transfert</p>
+        <button [disabled]="paymentSchedule" type="button" class="btn btn-primary" (click)="addOrder(paymentMethod.TRANSFER_BANK)">Pay {{totalOrderAmount}}$</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<ng-container *ngIf="loading">
+<div class="spinner-border text-primary" role="status">
+  <span class="sr-only">Loading...</span>
+</div>
+</ng-container>
+<ng-container *ngIf="!loading && paymentSchedule">
+  <ng-container *ngIf="paymentSchedule && paymentSchedule.installments.length">
+<h1 class="text-center my-5 text-primary">Installments </h1>
+
+  </ng-container>
+
+<div class="container w-75 mt-5">
+<div class="row">
+<ng-container *ngFor="let payment of paymentSchedule.installments; let i = index">
+  <div class="col-sm-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Installment {{i+1}}</h5>
+        <p class="card-text">Amount: {{payment.amount}}$</p>
+        <p class="card-text "><strong>Date: {{payment.date | date}}</strong></p>
+        <p class="card-text">Date: {{payment.fees}} $</p>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<a class="btn btn-secondary my-5" routerLink="/">
+  Download payment schedular/Report and back home.</a>
+</div>
+</div>
+</ng-container>
